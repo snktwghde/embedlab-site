@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EmbedLab — AI Execution Lab</title>
+  <meta name="description" content="EmbedLab builds focused AI agents that handle real operational work. Not platforms. Not demos. Agents that execute." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #F7F6F3;
+      --text: #1A1A1A;
+      --muted: #6B6860;
+      --accent: #C17D3C;
+      --rule: #E2DED8;
+      --product-bg: #EFEDE8;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 48px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--accent);
+    }
+
+    .nav-link {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    /* ── MAIN ── */
+    main {
+      flex: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 48px;
+      width: 100%;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 96px 0 80px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+    }
+
+    .hero-headline {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 32px;
+      max-width: 620px;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-body {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 540px;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    /* ── WHAT WE BUILD ── */
+    .approach-text {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 28px;
+      max-width: 580px;
+    }
+
+    .approach-body {
+      font-size: 0.98rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    .approach-body + .approach-body {
+      margin-top: 16px;
+    }
+
+    /* ── PRODUCT CARD ── */
+    .product-card {
+      background: var(--product-bg);
+      border-radius: 4px;
+      padding: 48px;
+      margin-top: 0;
+    }
+
+    .product-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+      padding: 3px 8px;
+      margin-bottom: 24px;
+    }
+
+    .product-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.7rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .product-desc {
+      font-size: 0.98rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+
+    .product-features {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .feature-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .feature-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .feature-text {
+      font-size: 0.9rem;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .product-status {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4CAF50;
+      flex-shrink: 0;
+    }
+
+    .status-text {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      padding: 72px 0 80px;
+    }
+
+    .contact-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .contact-body {
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 460px;
+    }
+
+    .contact-link {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--text);
+      padding-bottom: 1px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .contact-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 28px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav {
+        padding: 20px 24px;
+      }
+
+      main {
+        padding: 0 24px;
+      }
+
+      footer {
+        padding: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .hero {
+        padding: 64px 0 56px;
+      }
+
+      .product-card {
+        padding: 32px 24px;
+      }
+
+      .section {
+        padding: 56px 0;
+      }
+
+      .contact-section {
+        padding: 56px 0 64px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="/" class="nav-logo">Embed<span>Lab</span></a>
+    <a href="mailto:hello@embedlab.co" class="nav-link">hello@embedlab.co</a>
+  </nav>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <p class="hero-eyebrow">AI Execution Lab</p>
+      <h1 class="hero-headline">
+        We build AI agents that <em>actually do the work.</em>
+      </h1>
+      <p class="hero-body">
+        Not assistants. Not chatbots. Vertical agents that take a task — booking an appointment, processing a document, coordinating a family emergency — and handle it end to end. Built lean. Deployed fast. Measured on outcomes.
+      </p>
+    </section>
+
+    <!-- APPROACH -->
+    <section class="section">
+      <p class="section-label">How we work</p>
+      <p class="approach-text">
+        One vertical at a time, done properly.
+      </p>
+      <p class="approach-body">
+        Most AI products are too wide. They try to do everything and end up doing nothing reliably. We pick one vertical, go deep on the real workflow, and build an agent that owns that task completely.
+      </p>
+      <p class="approach-body">
+        The measure of a good agent isn't what it can attempt. It's what it reliably finishes — without hand-holding, without breaking, without requiring the user to understand how it works.
+      </p>
+    </section>
+
+    <!-- PRODUCT -->
+    <section class="section">
+      <p class="section-label">Current build</p>
+      <div class="product-card">
+        <span class="product-tag">Healthcare Coordination</span>
+        <h2 class="product-name">CareProxy</h2>
+        <p class="product-desc">
+          A WhatsApp-first AI agent that acts as a digital health proxy for elderly parents. Handles clinic appointment booking, medication reminders, and emergency coordination — so families don't have to.
+        </p>
+        <div class="product-features">
+          <div class="feature-row">
+            <div class="feature-dot"></div>
+            <span class="feature-text">Books clinic appointments via AI voice call — no app, no portal, no queue</span>
+          </div>
+          <div class="feature-row">
+            <div class="feature-dot"></div>
+            <span class="feature-text">Sends medication reminders on WhatsApp at the right time, every day</span>
+          </div>
+          <div class="feature-row">
+            <div class="feature-dot"></div>
+            <span class="feature-text">Alerts family contacts instantly in an emergency with live location</span>
+          </div>
+          <div class="feature-row">
+            <div class="feature-dot"></div>
+            <span class="feature-text">Works in English — no download, no account, no learning curve</span>
+          </div>
+        </div>
+        <div class="product-status">
+          <div class="status-dot"></div>
+          <span class="status-text">In development</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section">
+      <p class="section-label">Get in touch</p>
+      <h2 class="contact-heading">Building something that needs an agent?</h2>
+      <p class="contact-body">
+        We're always open to conversations about vertical AI problems worth solving. If you have a workflow that's still manual, we'd like to hear about it.
+      </p>
+      <a href="mailto:hello@embedlab.co" class="contact-link">hello@embedlab.co</a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-name">EmbedLab</span>
+    <span class="footer-copy">© 2026 EmbedLab. All rights reserved.</span>
+  </footer>
+
+</body>
+</html>
