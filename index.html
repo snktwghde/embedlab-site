@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EmbedLab — AI Execution Lab</title>
+  <title>EmbedLab | AI Execution Lab</title>
   <meta name="description" content="EmbedLab builds focused AI agents that handle real operational work. Not platforms. Not demos. Agents that execute." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -249,6 +249,92 @@
       letter-spacing: 0.01em;
     }
 
+    /* ── WAITLIST ── */
+    .waitlist {
+      margin-top: 36px;
+      padding-top: 32px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .waitlist-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .waitlist-body {
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 440px;
+    }
+
+    .waitlist-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .waitlist-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1 1 160px;
+    }
+
+    .waitlist-field label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .waitlist-field input {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .waitlist-field input:focus {
+      border-color: var(--accent);
+    }
+
+    .waitlist-submit {
+      flex: 1 1 100%;
+      margin-top: 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: 3px;
+      padding: 12px 20px;
+      cursor: pointer;
+      letter-spacing: 0.01em;
+      transition: opacity 0.15s;
+    }
+
+    .waitlist-submit:hover {
+      opacity: 0.88;
+    }
+
+    .waitlist-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
     /* ── CONTACT ── */
     .contact-section {
       padding: 72px 0 80px;
@@ -339,6 +425,10 @@
       .contact-section {
         padding: 56px 0 64px;
       }
+
+      .waitlist-field {
+        flex-basis: 100%;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -366,7 +456,7 @@
         We build AI agents that <em>actually do the work.</em>
       </h1>
       <p class="hero-body">
-        Not assistants. Not chatbots. Vertical agents that take a task — booking an appointment, processing a document, coordinating a family emergency — and handle it end to end. Built lean. Deployed fast. Measured on outcomes.
+        Not assistants. Not chatbots. Vertical agents that take one task, like processing a document or coordinating a family emergency, and handle it end to end. Built lean. Deployed fast. Measured on outcomes.
       </p>
     </section>
 
@@ -380,7 +470,7 @@
         Most AI products are too wide. They try to do everything and end up doing nothing reliably. We pick one vertical, go deep on the real workflow, and build an agent that owns that task completely.
       </p>
       <p class="approach-body">
-        The measure of a good agent isn't what it can attempt. It's what it reliably finishes — without hand-holding, without breaking, without requiring the user to understand how it works.
+        The measure of a good agent isn't what it can attempt. It's what it reliably finishes: no hand-holding, no breaking, no need for the user to understand how it works.
       </p>
     </section>
 
@@ -391,12 +481,12 @@
         <span class="product-tag">Healthcare Coordination</span>
         <h2 class="product-name">CareProxy</h2>
         <p class="product-desc">
-          A WhatsApp-first AI agent that acts as a digital health proxy for elderly parents. Handles clinic appointment booking, medication reminders, and emergency coordination — so families don't have to.
+          A WhatsApp-first agent that acts as a digital health proxy for elderly parents. It sends medication reminders, finds the nearest clinic, and pulls in the whole family the moment there's an emergency.
         </p>
         <div class="product-features">
           <div class="feature-row">
             <div class="feature-dot"></div>
-            <span class="feature-text">Books clinic appointments via AI voice call — no app, no portal, no queue</span>
+            <span class="feature-text">Finds the nearest clinic and sends the phone number and address straight to WhatsApp</span>
           </div>
           <div class="feature-row">
             <div class="feature-dot"></div>
@@ -408,12 +498,38 @@
           </div>
           <div class="feature-row">
             <div class="feature-dot"></div>
-            <span class="feature-text">Works in English — no download, no account, no learning curve</span>
+            <span class="feature-text">No download, no account, no learning curve</span>
+          </div>
+          <div class="feature-row">
+            <div class="feature-dot"></div>
+            <span class="feature-text">Now supports English, Hindi, and Marathi</span>
           </div>
         </div>
         <div class="product-status">
           <div class="status-dot"></div>
-          <span class="status-text">In development</span>
+          <span class="status-text">In beta, onboarding a limited group of testers</span>
+        </div>
+        <div class="waitlist">
+          <h3 class="waitlist-heading">Join the waitlist</h3>
+          <p class="waitlist-body">
+            We're onboarding a small group first. Leave your WhatsApp number and city, and we'll reach out when a spot opens.
+          </p>
+          <form class="waitlist-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <div class="waitlist-field">
+              <label for="wl-name">Name</label>
+              <input type="text" id="wl-name" name="name" required />
+            </div>
+            <div class="waitlist-field">
+              <label for="wl-phone">WhatsApp number</label>
+              <input type="tel" id="wl-phone" name="phone" required />
+            </div>
+            <div class="waitlist-field">
+              <label for="wl-city">City</label>
+              <input type="text" id="wl-city" name="city" required />
+            </div>
+            <button type="submit" class="waitlist-submit">Join waitlist</button>
+          </form>
+          <p class="waitlist-note">We'll only reach out about CareProxy access, nothing else.</p>
         </div>
       </div>
     </section>
