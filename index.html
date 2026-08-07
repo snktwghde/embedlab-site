@@ -3,8 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EmbedLab | AI Execution Lab</title>
-  <meta name="description" content="EmbedLab builds focused AI agents that handle real operational work. Not platforms. Not demos. Agents that execute." />
+  <title>embedLab | AI Execution Lab</title>
+  <meta name="description" content="embedLab builds focused AI agents that handle real operational work. Not platforms. Not demos. Agents that execute." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23DF9040'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='19' font-weight='bold' fill='%231A1F35' text-anchor='middle'%3Ee%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://embedlab.co" />
+  <meta property="og:title" content="embedLab | AI Execution Lab" />
+  <meta property="og:description" content="We build AI agents that actually do the work. Current build: CareProxy — a WhatsApp health proxy for elderly parents." />
+  <meta property="og:image" content="https://embedlab.co/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="embedLab | AI Execution Lab" />
+  <meta name="twitter:description" content="We build AI agents that actually do the work. Current build: CareProxy — a WhatsApp health proxy for elderly parents." />
+  <meta name="twitter:image" content="https://embedlab.co/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -17,9 +27,9 @@
 
     :root {
       --bg: #F7F6F3;
-      --text: #1A1A1A;
+      --text: #1A1F35;
       --muted: #6B6860;
-      --accent: #C17D3C;
+      --accent: #DF9040;
       --rule: #E2DED8;
       --product-bg: #EFEDE8;
     }
@@ -442,7 +452,7 @@
 
   <!-- NAV -->
   <nav>
-    <a href="/" class="nav-logo">Embed<span>Lab</span></a>
+    <a href="/" class="nav-logo">embed<span>Lab</span></a>
     <a href="mailto:hello@embedlab.co" class="nav-link">hello@embedlab.co</a>
   </nav>
 
@@ -527,8 +537,11 @@
               <label for="wl-city">City</label>
               <input type="text" id="wl-city" name="city" required />
             </div>
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <button type="submit" class="waitlist-submit">Join waitlist</button>
           </form>
+          <p class="waitlist-success" style="display:none; font-size:0.92rem; color:#2D6A4F; margin-top:8px;">You're on the list. We'll reach out when a spot opens.</p>
+          <p class="waitlist-error" style="display:none; font-size:0.88rem; color:#9B2335; margin-top:8px;">Something went wrong. Please try again, or email us directly.</p>
           <p class="waitlist-note">We'll only reach out about CareProxy access, nothing else.</p>
         </div>
       </div>
@@ -548,9 +561,43 @@
 
   <!-- FOOTER -->
   <footer>
-    <span class="footer-name">EmbedLab</span>
-    <span class="footer-copy">© 2026 EmbedLab. All rights reserved.</span>
+    <span class="footer-name">embedLab</span>
+    <span class="footer-copy">© 2026 embedLab. All rights reserved.</span>
   </footer>
+
+  <script>
+    // Submit waitlist via fetch so users stay on the site instead of
+    // being redirected to Formspree's generic thank-you page.
+    (function () {
+      var form = document.querySelector('.waitlist-form');
+      if (!form) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn = form.querySelector('.waitlist-submit');
+        var ok = document.querySelector('.waitlist-success');
+        var err = document.querySelector('.waitlist-error');
+        err.style.display = 'none';
+        btn.disabled = true;
+        btn.textContent = 'Joining\u2026';
+        fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        }).then(function (res) {
+          if (res.ok) {
+            form.style.display = 'none';
+            ok.style.display = 'block';
+          } else {
+            throw new Error('submit failed');
+          }
+        }).catch(function () {
+          btn.disabled = false;
+          btn.textContent = 'Join waitlist';
+          err.style.display = 'block';
+        });
+      });
+    })();
+  </script>
 
 </body>
 </html>
